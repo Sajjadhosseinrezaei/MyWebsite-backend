@@ -8,6 +8,11 @@ __pycache__/
 # پوشه‌های مربوط به Git
 .git
 .gitignore
+# پوشه محیط مجازی
+.env
+.env.*
+venv
+.venv
 
 # لاگ‌ها
 *.log
@@ -31,4 +36,5 @@ Thumbs.db
 .idea/
 
 # رسانه‌ها (در صورت ذخیره محلی)
-media/
+staticfiles
+media

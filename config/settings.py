@@ -201,11 +201,29 @@ TEMPLATES = [
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 
-if DATABASE_URL:
+if DEBUG:
 
     # -----------------------------------------------------
-    # حالت اول:
-    # DATABASE_URL وجود دارد
+    # حالت توسعه (Development)
+    # PostgreSQL داخل WSL
+    # -----------------------------------------------------
+
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": os.getenv("DB_NAME", "mysitedb"),
+            "USER": os.getenv("DB_USER", "postgres"),
+            "PASSWORD": os.getenv("DB_PASSWORD", "postgres"),
+            "HOST": os.getenv("DB_HOST", "localhost"),
+            "PORT": os.getenv("DB_PORT", "5432"),
+        }
+    }
+
+elif DATABASE_URL:
+
+    # -----------------------------------------------------
+    # حالت Production
+    # DATABASE_URL از سرویس هاستینگ
     # -----------------------------------------------------
 
     db_url = urlparse(DATABASE_URL)
@@ -225,38 +243,19 @@ if DATABASE_URL:
 else:
 
     # -----------------------------------------------------
-    # حالت دوم:
-    # DATABASE_URL وجود ندارد
-    # استفاده از پارامترهای جداگانه
+    # Production بدون DATABASE_URL
     # -----------------------------------------------------
 
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
-            "NAME": os.getenv(
-                "DB_NAME",
-                "mysitedb"
-            ),
-            "USER": os.getenv(
-                "DB_USER",
-                "postgres"
-            ),
-            "PASSWORD": os.getenv(
-                "DB_PASSWORD",
-                ""
-            ),
-            "HOST": os.getenv(
-                "DB_HOST",
-                "localhost"
-            ),
-            "PORT": os.getenv(
-                "DB_PORT",
-                "5432"
-            ),
+            "NAME": os.getenv("DB_NAME", "mysitedb"),
+            "USER": os.getenv("DB_USER", "postgres"),
+            "PASSWORD": os.getenv("DB_PASSWORD", ""),
+            "HOST": os.getenv("DB_HOST", "localhost"),
+            "PORT": os.getenv("DB_PORT", "5432"),
         }
     }
-
-
 # =========================================================
 # PASSWORD VALIDATION
 # =========================================================

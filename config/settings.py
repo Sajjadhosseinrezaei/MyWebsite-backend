@@ -321,6 +321,10 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS":
         "drf_spectacular.openapi.AutoSchema",
+
+    'DEFAULT_THROTTLE_RATES': {
+        'contact': '5/hour',
+    },   
 }
 
 
@@ -358,7 +362,7 @@ MAIL_FROM = config("MAIL_FROM_ADDRESS")
 # CLOUDFLARE TURNSTILE
 # =========================================================
 
-TURNSTILE_SECRET_KEY = config("TURNSTILE_SECRET_KEY")
+TURNSTILE_SECRET_KEY = config("TURNSTILE_SECRET_KEY", default=None)
 
 
 # =========================================================

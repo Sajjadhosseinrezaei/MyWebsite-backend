@@ -66,11 +66,19 @@ class ProjectSerializer(serializers.ModelSerializer):
         return None
 
 
-
-
 class ContactSerializer(serializers.Serializer):
     name = serializers.CharField(max_length=200)
     email = serializers.EmailField()
-    subject = serializers.CharField(max_length=255, required=False, allow_blank=True)
+    subject = serializers.CharField(
+        max_length=255,
+        required=False,
+        allow_blank=True
+    )
     message = serializers.CharField()
-    turnstile_token = serializers.CharField()  # از فرانت ارسال می‌شود
+
+    # Honeypot
+    website = serializers.CharField(
+        required=False,
+        allow_blank=True,
+        write_only=True
+    )

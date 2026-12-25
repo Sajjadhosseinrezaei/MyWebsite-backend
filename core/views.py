@@ -15,7 +15,9 @@ from email.utils import parseaddr
 from django.core.validators import validate_email
 from django.core.exceptions import ValidationError
 from rest_framework.throttling import ScopedRateThrottle
+import logging
 
+logger = logging.getLogger(__name__)
 
 
 # برای Profile: تک رکورد، پس RetrieveAPIView استفاده می‌کنیم (فرض بر single instance)
